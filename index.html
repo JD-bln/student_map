@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schüler:innen-Karte (lokal)</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel">
+        <h1>Schüler:innen-Karte (lokal & DSGVO-freundlich)</h1>
+        <p>
+          Die CSV-Verarbeitung läuft rein lokal im Browser. Für strikte DSGVO-Setups verwende lokale
+          Infrastruktur: Geocoder und Tile-Server auf <code>localhost</code>.
+        </p>
+
+        <label for="csvFile">CSV-Datei laden</label>
+        <input id="csvFile" type="file" accept=".csv,text/csv" />
+
+        <label for="geocoderUrl">Lokaler Geocoder-Endpunkt (optional)</label>
+        <input id="geocoderUrl" type="text" value="http://localhost:8080/search" />
+
+        <label for="tileUrl">Tile-Server URL (optional)</label>
+        <input id="tileUrl" type="text" value="" placeholder="z. B. http://localhost:8090/tile/{z}/{x}/{y}.png" />
+
+        <small>
+          Spalten: <code>name</code>, <code>adresse</code> oder <code>strasse</code> + <code>hausnummer</code> +
+          <code>plz</code> + <code>ort</code>. Alternativ direkt <code>lat</code> und <code>lon</code>.
+        </small>
+
+        <div class="actions">
+          <button id="renderBtn">Datenpunkte anzeigen</button>
+          <button id="clearBtn" class="secondary">Karte leeren</button>
+        </div>
+
+        <div id="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="map-wrap">
+        <div id="map"></div>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
